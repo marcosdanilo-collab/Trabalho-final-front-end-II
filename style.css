@@ -1,0 +1,57 @@
+body {
+  background: linear-gradient(180deg, #e8f0ff 0%, #f6f9ff 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.barra-topo {
+  background: linear-gradient(90deg, #1b4fb8, #3b82f6);
+}
+
+.card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(30, 80, 180, 0.1);
+}
+
+.contador h2 {
+  font-weight: 700;
+}
+
+.btn-primary {
+  background-color: #1b5fc8;
+  border-color: #1b5fc8;
+  border-radius: 12px;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+}
+
+/* Cards de atividade */
+.card-atividade {
+  border-left: 6px solid #3b82f6;
+  word-wrap: break-word;
+}
+
+.card-atividade.prioridade-alta  { border-left-color: #ef4444; }
+.card-atividade.prioridade-media { border-left-color: #f59e0b; }
+.card-atividade.prioridade-baixa { border-left-color: #22a06b; }
+
+/* Concluída: texto riscado e borda verde */
+.card-atividade.concluida {
+  border: 2px solid #22a06b;
+  border-left-width: 6px;
+  background-color: #f1fbf6;
+}
+
+.card-atividade.concluida .titulo-atividade {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.rodape {
+  background-color: #1b4fb8;
+  color: #fff;
+}
