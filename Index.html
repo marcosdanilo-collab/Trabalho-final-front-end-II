@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda de Estudos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark barra-topo">
+    <div class="container">
+      <span class="navbar-brand mb-0 h1">📚 Agenda de Estudos</span>
+      <span class="navbar-text text-white-50 small">Foco, estudo e grandes conquistas!</span>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+
+    <!-- Contadores (R7) -->
+    <section class="row g-3 mb-4">
+      <div class="col-4">
+        <div class="card contador text-center h-100">
+          <div class="card-body px-1">
+            <small class="text-muted">Total</small>
+            <h2 id="contador-total" class="mb-0">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="card contador text-center h-100">
+          <div class="card-body px-1">
+            <small class="text-muted">Pendentes</small>
+            <h2 id="contador-pendentes" class="mb-0 text-warning">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="card contador text-center h-100">
+          <div class="card-body px-1">
+            <small class="text-muted">Concluídas</small>
+            <h2 id="contador-concluidas" class="mb-0 text-success">0</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alert de sucesso (R3) -->
+    <div id="area-alerta"></div>
+
+    <!-- Formulário (R1) -->
+    <section class="card mb-4">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Nova Atividade</h2>
+        <form id="formulario" novalidate>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label for="disciplina" class="form-label">Disciplina</label>
+              <input type="text" id="disciplina" class="form-control" placeholder="Ex.: Front-End II">
+              <small id="erro-disciplina" class="text-danger"></small>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="atividade" class="form-label">Atividade</label>
+              <input type="text" id="atividade" class="form-control" placeholder="Ex.: Estudar JavaScript">
+              <small id="erro-atividade" class="text-danger"></small>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="data" class="form-label">Data de entrega</label>
+              <input type="date" id="data" class="form-control">
+              <small id="erro-data" class="text-danger"></small>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="prioridade" class="form-label">Prioridade</label>
+              <select id="prioridade" class="form-select">
+                <option value="">Selecione...</option>
+                <option value="Alta">Alta</option>
+                <option value="Média">Média</option>
+                <option value="Baixa">Baixa</option>
+              </select>
+              <small id="erro-prioridade" class="text-danger"></small>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary w-100">+ Cadastrar atividade</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Busca e filtro (R6) -->
+    <section class="row g-2 mb-3">
+      <div class="col-12 col-md-8">
+        <input type="text" id="busca" class="form-control" placeholder="🔍 Buscar atividades...">
+      </div>
+      <div class="col-12 col-md-4">
+        <select id="filtro-prioridade" class="form-select">
+          <option value="">Todas as prioridades</option>
+          <option value="Alta">Alta</option>
+          <option value="Média">Média</option>
+          <option value="Baixa">Baixa</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Lista de cards (R4) -->
+    <h2 class="h5 mb-3">Minhas Atividades</h2>
+    <div id="lista" class="row g-3"></div>
+    <p id="mensagem-vazia" class="text-center text-muted py-4 d-none">Nenhuma atividade encontrada.</p>
+
+  </main>
+
+  <!-- Modal de confirmação (R5) -->
+  <div class="modal fade" id="modal-excluir" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Excluir atividade</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="texto-modal" class="mb-0"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="botao-confirmar-exclusao" class="btn btn-danger">Excluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rodape text-center py-3 mt-4">
+    <small>Estudae &copy; 2026 · Desenvolvido por <strong>Marcos Danillo</strong> · IFPI Campus São Raimundo Nonato</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
